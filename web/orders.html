@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lanka Brew Cafe - Orders</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/manage.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Lanka Brew Cafe</h1>
+    <nav>
+      <a href="/">Counter</a>
+      <a href="/orders.html" class="active">Orders</a>
+      <a href="/dashboard.html">Dashboard</a>
+      <a href="/manage.html">Menu</a>
+      <a href="/activity.html">Activity</a>
+    </nav>
+  </header>
+
+  <main class="manage">
+    <section class="box">
+      <div class="list-head">
+        <h2>Recent orders</h2>
+        <span id="orders-count" class="muted"></span>
+        <select id="status-filter" aria-label="Show">
+          <option value="">All orders</option>
+          <option value="paid">Paid only</option>
+          <option value="void">Void only</option>
+        </select>
+      </div>
+      <p id="manage-message" hidden></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Time</th>
+              <th>Paid by</th>
+              <th class="num">Total</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="orders-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="receipt-dialog">
+    <form method="dialog">
+      <h2 id="receipt-title">Receipt</h2>
+      <pre id="receipt-text" class="receipt"></pre>
+      <div class="actions">
+        <button type="button" id="receipt-print" class="ghost">Print</button>
+        <button type="submit" class="primary">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="void-dialog">
+    <form id="void-form">
+      <h2 id="void-title">Void order</h2>
+      <p class="muted">The order stays in the records, marked VOID. It no longer counts in sales.</p>
+      <label class="field">
+        <span>Reason (required)</span>
+        <input id="void-reason" type="text" minlength="3" maxlength="200" required
+               placeholder="Wrong item rung up">
+      </label>
+      <label class="check">
+        <input id="void-restock" type="checkbox" checked>
+        <span>Put the items back in stock</span>
+      </label>
+      <p id="void-error" class="error" hidden></p>
+      <div class="actions">
+        <button type="button" id="void-cancel" class="ghost">Cancel</button>
+        <button type="submit" id="void-save" class="danger">Void order</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/session.js"></script>
+  <script src="/orders.js"></script>
+</body>
+</html>

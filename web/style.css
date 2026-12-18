@@ -1,0 +1,297 @@
+:root {
+  --paper: #f7f1e8;
+  --panel: #fffaf2;
+  --ink: #3a2518;
+  --muted: #8a7260;
+  --line: #e8dcc9;
+  --pine: #8a4b24;
+  --pine-dark: #5c3016;
+  --foam: #f1e3cf;
+  --amber: #a8540f;
+  --amber-bg: #fbe6c8;
+  --danger: #b3382c;
+  --radius: 10px;
+  --font-display: Bahnschrift, "Segoe UI", system-ui, sans-serif;
+  --font-body: "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+:focus-visible { outline: 3px solid #2f8f79; outline-offset: 2px; }
+
+/* ---------- top bar ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  background: var(--ink);
+  color: #fff;
+}
+.topbar h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.topbar nav { display: flex; gap: 0.25rem; }
+.topbar a {
+  color: #cfe0d9;
+  text-decoration: none;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+}
+.topbar a:hover:not(.active) { background: rgba(255, 255, 255, 0.12); }
+.topbar a.active { background: #fff; color: var(--ink); }
+
+/* ---------- counter layout ---------- */
+.pos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 1.25rem;
+  align-items: start;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+}
+
+.menu-tools { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem; }
+
+#search {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip {
+  padding: 0.4rem 1rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--pine); }
+.chip.active { background: var(--pine); border-color: var(--pine); color: #fff; }
+
+/* ---------- menu cards ---------- */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 0.75rem;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  min-height: 98px;
+  padding: 0.85rem;
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.card:hover:not(:disabled) { border-color: var(--pine); box-shadow: 0 2px 8px rgba(58, 37, 24, 0.08); }
+.card:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* a drawn icon stands in for a photo: no licensing worries, and it loads instantly */
+.card-thumb {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 0.3rem;
+  border-radius: 10px;
+}
+.card-thumb svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.card[data-category="Coffee"] .card-thumb      { color: #6f4323; background: #f1e3cf; }
+.card[data-category="Tea"] .card-thumb         { color: #3f7a4a; background: #e3ecdd; }
+.card[data-category="Cold Drinks"] .card-thumb { color: #2e7c93; background: #e0edf1; }
+.card[data-category="Food"] .card-thumb        { color: #a8540f; background: #fbe6c8; }
+.card[data-category="Dessert"] .card-thumb     { color: #b2436b; background: #f7e1e8; }
+
+.card-name { font-weight: 600; }
+.card-price {
+  margin-top: auto;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--pine-dark);
+}
+.card-stock { font-size: 0.8rem; color: var(--muted); }
+.card:hover:not(:disabled) { border-color: var(--pine); }
+.card:disabled { opacity: 0.5; cursor: not-allowed; }
+.card-name { font-weight: 600; }
+.card-price {
+  margin-top: auto;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--pine-dark);
+}
+.card-stock { font-size: 0.8rem; color: var(--muted); }
+.card-stock.low {
+  padding: 0 0.4rem;
+  color: var(--amber);
+  background: var(--amber-bg);
+  border-radius: 4px;
+}
+.flash { animation: flash 0.3s; }
+@keyframes flash { from { background: var(--foam); } to { background: var(--panel); } }
+
+/* ---------- order panel ---------- */
+.cart-panel {
+  position: sticky;
+  top: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.cart-panel h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.empty, .message { color: var(--muted); }
+
+@media (max-width: 900px) {
+  .pos { grid-template-columns: 1fr; }
+  .cart-panel { position: static; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flash { animation: none; }
+}
+
+
+
+/* ---------- cart (added in step 15) ---------- */
+[hidden] { display: none !important; }
+
+.cart-lines { margin: 0 0 1rem; padding: 0; list-style: none; }
+.cart-line {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.cart-name { font-weight: 600; }
+.cart-sum {
+  min-width: 6.5rem;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.stepper { display: inline-flex; align-items: center; gap: 0.4rem; }
+.stepper output { min-width: 1.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+.small {
+  width: 2rem;
+  height: 2rem;
+  font: inherit;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.small:hover { border-color: var(--pine); }
+
+.row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+.row label { min-width: 4.5rem; color: var(--muted); }
+.row select, .row input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.6rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.totals { margin: 0 0 1rem; }
+.totals > div { display: flex; justify-content: space-between; padding: 0.2rem 0; }
+.totals dt { color: var(--muted); }
+.totals dd { margin: 0; font-variant-numeric: tabular-nums; }
+.totals .grand {
+  margin-top: 0.4rem;
+  padding-top: 0.6rem;
+  border-top: 2px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+.totals .grand dt { color: var(--ink); }
+
+.payment { margin: 0 0 0.75rem; padding: 0; border: 0; }
+.payment legend { padding: 0; margin-bottom: 0.35rem; color: var(--muted); }
+.payment .options { display: flex; gap: 1.25rem; }
+.payment label { display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; }
+
+.change { margin: -0.25rem 0 0.75rem; font-weight: 600; color: var(--pine-dark); }
+.change.short { color: var(--danger); }
+.error {
+  margin: 0 0 0.75rem;
+  padding: 0.55rem 0.75rem;
+  color: var(--danger);
+  background: #fbe9e6;
+  border-radius: 6px;
+}
+
+.actions { display: flex; gap: 0.5rem; }
+.primary, .ghost {
+  padding: 0.7rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.primary { flex: 1; color: #fff; background: var(--pine); border: 1px solid var(--pine); }
+.primary:hover:not(:disabled) { background: var(--pine-dark); }
+.primary:disabled { opacity: 0.6; cursor: wait; }
+.ghost { color: var(--ink); background: var(--panel); border: 1px solid var(--line); }
+.ghost:hover { border-color: var(--pine); }
+.row .ghost { padding: 0.5rem 0.8rem; }
+
+/* ---------- receipt pop-up ---------- */
+dialog {
+  width: min(92vw, 460px);
+  padding: 1.5rem;
+  color: var(--ink);
+  background: var(--panel);
+  border: 0;
+  border-radius: 14px;
+}
+dialog::backdrop { background: rgba(18, 37, 31, 0.55); }
+dialog h2 { margin: 0 0 0.25rem; font-family: var(--font-display); }
+.receipt-change { margin: 0 0 1rem; font-size: 1.15rem; font-weight: 600; color: var(--pine-dark); }
+#receipt-text {
+  margin: 0 0 0.75rem;
+  padding: 0.9rem;
+  overflow-x: auto;
+  font: 0.85rem/1.35 Consolas, "Courier New", monospace;
+  background: var(--paper);
+  border-radius: 8px;
+}
+.muted { margin: 0 0 1rem; color: var(--muted); }

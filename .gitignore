@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+data/db_config.json
+data/logs/
+data/receipts/
+data/exports/
+cj.txt
+.env
+data/reports/

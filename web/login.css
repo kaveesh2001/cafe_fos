@@ -1,0 +1,22 @@
+.login { display: grid; place-items: start center; padding: 3rem 1.5rem; }
+.login-box {
+  display: grid;
+  gap: 0.9rem;
+  width: min(100%, 22rem);
+  padding: 1.5rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.login-box h2 { margin: 0; font-family: var(--font-display); font-size: 1.3rem; }
+.login-box .muted, .login-box .error { margin: 0; }
+.login-box .field { display: flex; flex-direction: column; gap: 0.25rem; }
+.login-box .field span { color: var(--muted); font-size: 0.9rem; }
+.login-box input {
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}

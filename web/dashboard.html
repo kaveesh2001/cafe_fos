@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lanka Brew Cafe - Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Lanka Brew Cafe</h1>
+    <nav>
+      <a href="/">Counter</a>
+      <a href="/orders.html">Orders</a>
+      <a href="/dashboard.html" class="active">Dashboard</a>
+      <a href="/manage.html">Menu</a>
+      <a href="/activity.html">Activity</a>
+    </nav>
+  </header>
+
+  <main class="dash" id="dash">
+    <div class="dash-bar">
+      <h2 class="dash-title">Overview</h2>
+      <div id="period" class="segmented" role="group" aria-label="Period"></div>
+    </div>
+    <p id="dash-error" class="error" hidden></p>
+
+    <section class="hero" aria-label="Summary">
+      <div class="hero-main">
+        <p class="hero-hello" id="hello"></p>
+        <p class="hero-label">Revenue <span id="period-range"></span></p>
+        <p class="hero-value" id="k-revenue">-</p>
+        <p class="hero-compare" id="d-revenue"></p>
+        <p class="hero-note" id="k-discounts"></p>
+      </div>
+      <div class="hero-spark">
+        <div id="spark" class="spark" aria-hidden="true"></div>
+        <p class="spark-caption" id="spark-caption">Revenue each day</p>
+      </div>
+      <dl class="hero-stats">
+        <div>
+          <dt>Orders</dt>
+          <dd id="k-orders">-</dd>
+          <dd class="stat-delta" id="d-orders"></dd>
+        </div>
+        <div>
+          <dt>Average order</dt>
+          <dd id="k-average">-</dd>
+          <dd class="stat-delta" id="d-average"></dd>
+        </div>
+        <div>
+          <dt>Items sold</dt>
+          <dd id="k-items">-</dd>
+          <dd class="stat-delta" id="d-items"></dd>
+        </div>
+        <div>
+          <dt>Busiest hour</dt>
+          <dd id="k-hour">-</dd>
+          <dd class="stat-note" id="k-hour-note"></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="panels">
+      <article class="panel wide">
+        <header class="panel-head">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span>
+          <div>
+            <h3>Revenue by day</h3>
+            <p class="sub" id="daily-sub"></p>
+          </div>
+          <div class="legend" id="daily-legend"></div>
+        </header>
+        <div id="chart-daily" class="chart"></div>
+        <details class="table-view">
+          <summary>View as table</summary>
+          <div id="table-daily"></div>
+        </details>
+      </article>
+
+      <article class="panel">
+        <header class="panel-head">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+          <div>
+            <h3>Orders by hour</h3>
+            <p class="sub">The busiest hour is highlighted.</p>
+          </div>
+        </header>
+        <div id="chart-hourly" class="chart"></div>
+        <details class="table-view">
+          <summary>View as table</summary>
+          <div id="table-hourly"></div>
+        </details>
+      </article>
+
+      <article class="panel">
+        <header class="panel-head">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8.5 20h7"/></svg></span>
+          <div>
+            <h3>Top items</h3>
+            <p class="sub">By number sold.</p>
+          </div>
+        </header>
+        <div id="bars-top"></div>
+        <details class="table-view">
+          <summary>View as table</summary>
+          <div id="table-top"></div>
+        </details>
+      </article>
+
+      <article class="panel">
+        <header class="panel-head">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span>
+          <div>
+            <h3>Sales by category</h3>
+            <p class="sub">Share of item sales before tax and discounts.</p>
+          </div>
+        </header>
+        <div id="bars-categories"></div>
+        <details class="table-view">
+          <summary>View as table</summary>
+          <div id="table-categories"></div>
+        </details>
+      </article>
+
+      <article class="panel">
+        <header class="panel-head">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2.5"/><path d="M3.5 10h17M7 14.5h3"/></svg></span>
+          <div>
+            <h3>Payment method</h3>
+            <p class="sub">Share of revenue.</p>
+          </div>
+        </header>
+        <div id="payments"></div>
+      </article>
+
+      <article class="panel">
+        <header class="panel-head">
+          <span class="icon warn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3L12 4zM12 10v4M12 17v.01"/></svg></span>
+          <div>
+            <h3>Low stock</h3>
+            <p class="sub">Ten or fewer left.</p>
+          </div>
+        </header>
+        <div id="low-stock"></div>
+      </article>
+
+      <article class="panel">
+        <header class="panel-head">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg></span>
+          <div>
+            <h3>Not sold in this period</h3>
+            <p class="sub">Items nobody bought.</p>
+          </div>
+        </header>
+        <div id="unsold"></div>
+      </article>
+
+      <article class="panel wide" id="close-panel">
+        <header class="panel-head">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2.5"/></svg></span>
+          <div>
+            <h3>Close the day</h3>
+            <p class="sub">Count the drawer at the end of the day. A closed day cannot be changed.</p>
+          </div>
+        </header>
+
+        <div class="close-layout">
+          <div class="close-summary">
+            <label class="close-field">
+              <span>Day</span>
+              <input id="close-day" type="date">
+            </label>
+            <dl class="close-sums">
+              <div><dt>Orders</dt><dd id="c-orders">-</dd></div>
+              <div><dt>Card sales</dt><dd id="c-card">-</dd></div>
+              <div><dt>Cash sales</dt><dd id="c-cash">-</dd></div>
+              <div class="sum-total"><dt>Total sales</dt><dd id="c-total">-</dd></div>
+            </dl>
+            <div class="close-expected">
+              <span>Cash that should be in the drawer</span>
+              <strong id="c-expected">-</strong>
+              <small>Opening float + cash sales. Card money never goes in the drawer.</small>
+            </div>
+          </div>
+
+          <form id="close-form" class="close-form">
+            <div class="close-row">
+              <label class="close-field">
+                <span>Opening float (Rs.)</span>
+                <input id="close-float" type="text" inputmode="decimal" value="0">
+              </label>
+              <label class="close-field">
+                <span>Cash counted (Rs.)</span>
+                <input id="close-counted" type="text" inputmode="decimal" autocomplete="off">
+              </label>
+            </div>
+            <p id="close-hint" class="close-hint"></p>
+            <label class="close-field">
+              <span>Note (optional)</span>
+              <input id="close-note" type="text" maxlength="200">
+            </label>
+            <p id="close-error" class="error" hidden></p>
+            <button id="close-button" type="submit" class="primary">Review and close</button>
+          </form>
+
+          <div id="close-done" class="close-done" hidden>
+            <p id="done-badge"></p>
+            <p id="done-meta" class="muted"></p>
+            <dl class="close-sums">
+              <div><dt>Expected cash</dt><dd id="d-expected">-</dd></div>
+              <div><dt>Counted cash</dt><dd id="d-counted">-</dd></div>
+            </dl>
+            <details class="table-view">
+              <summary>View the report</summary>
+              <pre id="done-report" class="report-text"></pre>
+              <p id="done-file" class="muted"></p>
+            </details>
+          </div>
+        </div>
+
+        <h4 class="close-history-title">Recent closings</h4>
+        <div id="close-history"></div>
+      </article>
+    </section>
+  </main>
+
+  <dialog id="close-dialog">
+    <h2 id="close-dialog-title">Close this day?</h2>
+    <dl class="close-sums">
+      <div><dt>Expected cash</dt><dd id="q-expected">-</dd></div>
+      <div><dt>Counted cash</dt><dd id="q-counted">-</dd></div>
+      <div class="sum-total"><dt>Difference</dt><dd id="q-diff">-</dd></div>
+    </dl>
+    <p class="muted">A closed day cannot be changed or closed again.</p>
+    <div class="actions">
+      <button type="button" id="close-cancel" class="ghost">Cancel</button>
+      <button type="button" id="close-confirm" class="primary">Close the day</button>
+    </div>
+  </dialog>
+
+  <div id="tip" class="tip" role="status" hidden></div>
+  <script src="/session.js"></script>
+  <script src="/dashboard.js"></script>
+  <script src="/close.js"></script>
+</body>
+</html>

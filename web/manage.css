@@ -1,0 +1,152 @@
+/* Menu management page. Reuses colors, buttons and the pop-up from style.css. */
+.manage { display: grid; gap: 1rem; max-width: 1100px; margin: 0 auto; padding: 1.25rem 1.5rem 3rem; }
+
+.box {
+  padding: 1rem 1.25rem 1.25rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.box h2 { margin: 0 0 0.75rem; font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; }
+
+/* ---------- add form ---------- */
+.add-form {
+  display: grid;
+  grid-template-columns: 2fr 1.3fr 1fr 1fr auto;
+  gap: 0.75rem;
+  align-items: end;
+}
+.field { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.field span { color: var(--muted); font-size: 0.9rem; }
+.field input, .field select {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.add-form .primary { flex: none; }
+#add-error { margin: 0.75rem 0 0; }
+
+/* ---------- list ---------- */
+.list-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 0.75rem; }
+.list-head h2 { margin: 0; }
+.list-head .muted { margin: 0; }
+.list-head input {
+  margin-left: auto;
+  width: min(100%, 16rem);
+  padding: 0.5rem 0.8rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+#manage-message { margin: 0 0 0.75rem; padding: 0.55rem 0.75rem; border-radius: 6px; }
+#manage-message.success { color: var(--pine-dark); background: var(--foam); }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+th { color: var(--muted); font-weight: 600; font-size: 0.9rem; }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.empty { padding: 1.5rem 0.6rem; color: var(--muted); text-align: center; }
+tbody tr:hover { background: var(--paper); }
+
+.badge-low, .badge-hidden {
+  margin-left: 0.5rem;
+  padding: 0 0.45rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.badge-low { color: var(--amber); background: var(--amber-bg); }
+.badge-hidden { color: var(--muted); background: var(--foam); }
+
+.row-actions { display: flex; justify-content: flex-end; gap: 0.4rem; }
+.row-actions .ghost { padding: 0.3rem 0.7rem; font-weight: 500; }
+
+/* ---------- pop-up form ---------- */
+dialog .field { margin-bottom: 0.75rem; }
+
+@media (max-width: 800px) {
+  .add-form { grid-template-columns: 1fr 1fr; }
+  .add-form .primary { grid-column: 1 / -1; }
+  .list-head input { margin-left: 0; }
+}
+
+
+/* ---------- step 4: orders page ---------- */
+.danger {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--danger);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.danger:disabled { opacity: 0.6; cursor: wait; }
+.check { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.75rem; }
+.list-head select {
+  margin-left: auto;
+  padding: 0.45rem 0.6rem;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+#manage-message.error { color: var(--danger); background: #fbe9e6; }
+
+/* print only the receipt */
+@media print {
+  body * { visibility: hidden; }
+  #receipt-text, #receipt-text * { visibility: visible; }
+  #receipt-text { position: absolute; left: 0; top: 0; background: none; }
+}
+
+
+/* ---------- step 5: activity page ---------- */
+td.details { white-space: normal; color: var(--muted); }
+
+
+
+/* ---------- menu photos ---------- */
+.photo-col { width: 64px; }
+.thumb-button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  overflow: hidden;
+  color: var(--muted);
+  background: var(--foam);
+  border: 1px dashed #d7c3a8;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.thumb-button img { width: 100%; height: 100%; object-fit: cover; }
+.thumb-button:has(img) { border-style: solid; border-color: var(--line); }
+.thumb-button:hover { border-color: var(--pine); }
+.thumb-plus { font-size: 1.3rem; line-height: 1; }
+
+.photo-preview {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  margin: 0 0 0.75rem;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+.photo-pick { display: block; margin-bottom: 0.75rem; text-align: center; cursor: pointer; }
+.photo-pick input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.photo-pick:focus-within { outline: 3px solid #2f8f79; outline-offset: 2px; }
+#photo-dialog .actions { flex-wrap: wrap; }
+#photo-remove { margin-right: auto; color: var(--danger); }

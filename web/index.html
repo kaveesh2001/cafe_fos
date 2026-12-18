@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lanka Brew Cafe - Counter</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/counter.css">
+</head>
+<body class="counter-page">
+  <header class="topbar">
+    <h1>Lanka Brew Cafe</h1>
+    <nav>
+      <a href="/" class="active">Counter</a>
+      <a href="/orders.html">Orders</a>
+      <a href="/dashboard.html">Dashboard</a>
+      <a href="/manage.html">Menu</a>
+      <a href="/activity.html">Activity</a>
+    </nav>
+  </header>
+
+  <main class="counter">
+    <!-- ---------- left: the menu ---------- -->
+    <section class="products-panel" aria-label="Menu">
+      <div class="toolbar">
+        <div id="categories" class="filter-chips" role="group" aria-label="Category"></div>
+        <div class="toolbar-right">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="search" type="search" placeholder="Search" autocomplete="off" aria-label="Search the menu">
+          </label>
+          <label class="stock-toggle">
+            <input id="in-stock" type="checkbox">
+            <span>In stock only</span>
+          </label>
+        </div>
+      </div>
+      <p id="menu-message" class="message" hidden></p>
+      <div id="menu-grid" class="products"></div>
+    </section>
+
+    <!-- ---------- right: the order ---------- -->
+    <aside class="order-panel" aria-label="Current order">
+      <div class="order-head">
+        <h2>Order detail</h2>
+        <span id="order-count" class="order-count"></span>
+        <button id="clear" type="button" class="text-button">Clear</button>
+      </div>
+
+      <div class="order-section">
+        <div class="segment" role="radiogroup" aria-label="Order type">
+          <label><input type="radio" name="order-type" value="dine_in"><span>Dine-in</span></label>
+          <label><input type="radio" name="order-type" value="takeaway" checked><span>Takeaway</span></label>
+        </div>
+        <label class="field-label" for="customer-name">Customer name</label>
+        <input id="customer-name" class="text-input" type="text" maxlength="60" placeholder="Optional" autocomplete="off">
+      </div>
+
+      <div class="order-section items-section">
+        <h3>Items</h3>
+        <p id="cart-empty" class="empty">Tap a dish on the left to add it.</p>
+        <ul id="cart-lines" class="cart-lines"></ul>
+      </div>
+
+      <div id="cart-details" class="order-section pay-section" hidden>
+        <h3>Payment</h3>
+        <div class="segment" role="radiogroup" aria-label="Payment method">
+          <label><input type="radio" name="method" value="cash" checked><span>Cash</span></label>
+          <label><input type="radio" name="method" value="card"><span>Card</span></label>
+        </div>
+
+        <div class="inline-row">
+          <select id="discount-type" class="text-input" aria-label="Discount">
+            <option value="none">No discount</option>
+            <option value="percent">% off</option>
+            <option value="fixed">Rs. off</option>
+          </select>
+          <input id="discount-value" class="text-input" type="number" min="0" step="any" placeholder="0" aria-label="Discount value" hidden>
+        </div>
+
+        <dl class="totals">
+          <div><dt id="t-subtotal-label">Subtotal</dt><dd id="t-subtotal">-</dd></div>
+          <div id="t-discount-row" hidden><dt id="t-discount-label">Discount</dt><dd id="t-discount">-</dd></div>
+          <div><dt>Tax 10%</dt><dd id="t-tax">-</dd></div>
+          <div class="grand"><dt>Total</dt><dd id="t-total">-</dd></div>
+        </dl>
+
+        <div id="paid-row" class="inline-row">
+          <input id="paid" class="text-input" type="number" min="0" step="any" placeholder="Cash received" aria-label="Cash received">
+          <button id="exact" type="button" class="ghost">Exact</button>
+        </div>
+        <p id="change-line" class="change" hidden></p>
+
+        <p id="cart-error" class="error" role="alert" hidden></p>
+        <button id="pay" type="button" class="primary charge">Charge</button>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="receipt-dialog">
+    <h2>Order saved</h2>
+    <p id="receipt-change" class="receipt-change"></p>
+    <pre id="receipt-text"></pre>
+    <p id="receipt-file" class="muted"></p>
+    <button id="receipt-close" type="button" class="primary">New order</button>
+  </dialog>
+
+  <script src="/session.js"></script>
+  <script src="/menu.js"></script>
+  <script src="/cart.js"></script>
+</body>
+</html>

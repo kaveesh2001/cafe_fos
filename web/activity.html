@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lanka Brew Cafe - Activity</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/manage.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Lanka Brew Cafe</h1>
+    <nav>
+      <a href="/">Counter</a>
+      <a href="/orders.html">Orders</a>
+      <a href="/dashboard.html">Dashboard</a>
+      <a href="/manage.html">Menu</a>
+      <a href="/activity.html" class="active">Activity</a>
+    </nav>
+  </header>
+
+  <main class="manage">
+    <section class="box">
+      <div class="list-head">
+        <h2>Activity log</h2>
+        <span id="log-count" class="muted"></span>
+        <select id="action-filter" aria-label="Show">
+          <option value="">Everything</option>
+          <option value="order_voided">Voided orders</option>
+          <option value="price_changed">Price changes</option>
+          <option value="restocked">Restocks</option>
+          <option value="day_closed">Day closings</option>
+          <option value="login_failed">Wrong passwords</option>
+          <option value="login">Logins</option>
+        </select>
+      </div>
+      <p id="manage-message" hidden></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>When</th>
+              <th>Who</th>
+              <th>What</th>
+              <th>On</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody id="log-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/session.js"></script>
+  <script src="/activity.js"></script>
+</body>
+</html>

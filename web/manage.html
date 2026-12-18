@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lanka Brew Cafe - Menu</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/manage.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Lanka Brew Cafe</h1>
+    <nav>
+      <a href="/">Counter</a>
+      <a href="/orders.html">Orders</a>
+      <a href="/dashboard.html">Dashboard</a>
+      <a href="/manage.html" class="active">Menu</a>
+      <a href="/activity.html">Activity</a>
+    </nav>
+  </header>
+
+  <main class="manage">
+    <section class="box">
+      <h2>Add an item</h2>
+      <form id="add-form" class="add-form">
+        <label class="field">
+          <span>Name</span>
+          <input id="new-name" type="text" maxlength="60" required>
+        </label>
+        <label class="field">
+          <span>Category</span>
+          <select id="new-category"></select>
+        </label>
+        <label class="field">
+          <span>Price (Rs.)</span>
+          <input id="new-price" type="text" inputmode="decimal" required>
+        </label>
+        <label class="field">
+          <span>Starting stock</span>
+          <input id="new-stock" type="number" min="0" placeholder="0">
+        </label>
+        <button id="add-button" type="submit" class="primary">Add item</button>
+      </form>
+      <p id="add-error" class="error" hidden></p>
+    </section>
+
+    <section class="box">
+      <div class="list-head">
+        <h2>Menu items</h2>
+        <span id="items-count" class="muted"></span>
+        <input id="filter" type="search" placeholder="Filter by name" aria-label="Filter by name">
+      </div>
+      <p id="manage-message" hidden></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="photo-col">Photo</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th class="num">Price</th>
+              <th class="num">Stock</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="items-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="edit-dialog">
+    <form id="edit-form">
+      <h2 id="edit-title"></h2>
+      <p id="edit-text" class="muted"></p>
+      <label id="edit-field" class="field">
+        <span id="edit-label"></span>
+        <input id="edit-input" type="text" inputmode="decimal">
+      </label>
+      <p id="edit-error" class="error" hidden></p>
+      <div class="actions">
+        <button type="button" id="edit-cancel" class="ghost">Cancel</button>
+        <button type="submit" id="edit-save" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="photo-dialog">
+    <form id="photo-form">
+      <h2 id="photo-title">Photo</h2>
+      <p class="muted">JPEG, PNG or WebP. Big photos are made smaller before upload. A square or 4:3 photo looks best.</p>
+      <div class="photo-preview" id="photo-preview"></div>
+      <label class="photo-pick ghost">
+        <input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp">
+        <span>Choose a photo</span>
+      </label>
+      <p id="photo-error" class="error" hidden></p>
+      <div class="actions">
+        <button type="button" id="photo-remove" class="ghost">Remove photo</button>
+        <button type="button" id="photo-cancel" class="ghost">Cancel</button>
+        <button type="submit" id="photo-save" class="primary">Save photo</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/session.js"></script>
+  <script src="/manage.js"></script>
+</body>
+</html>
